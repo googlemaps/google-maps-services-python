@@ -176,7 +176,7 @@ def static_map(client, size,
 
     :param style: defines a custom style to alter the presentation of
         a specific feature (roads, parks, and other features) of the map.
-    :type style: list of dict
+    :type style: dict or list of dict
 
     :rtype: iterator containing the raw image data, which typically can be
         used to save an image file locally. For example:
@@ -236,7 +236,7 @@ def static_map(client, size,
         params["visible"] = convert.location_list(visible)
 
     if style:
-        params["style"] = convert.components(style)
+        params["style"] = [convert.components(s) for s in convert.as_list(style)]
 
     response = client._request(
         "/maps/api/staticmap",
