@@ -127,3 +127,70 @@ class MapsTest(TestCase):
             self.client.static_map(
                 size=(400, 400), center=(63.259591, -144.667969), zoom=6, maptype="test"
             )
+
+    @responses.activate
+    def test_static_map_style_list(self):
+        url = "https://maps.googleapis.com/maps/api/staticmap"
+        responses.add(responses.GET, url, status=200)
+
+        styles = [
+            {"feature": "poi.business", "visibility": "off"},
+            {"feature": "poi.schools", "visibility": "off"},
+            {"feature": "poi.restaurants", "visibility": "on"},
+        ]
+
+        response = self.client.static_map(
+            size=(400, 400),
+            center=(63.259591, -144.667969),
+            zoom=6,
+            style=styles,
+        )
+
+        self.assertTrue(isinstance(response, GeneratorType))
+        self.assertEqual(1, len(responses.calls))
+        self.assertURLEqual(
+            "%s?center=63.259591%%2C-144.667969&size=400x400&"
+            "style=feature%%3Apoi.business%%7Cvisibility%%3Aoff&"
+            "style=feature%%3Apoi.schools%%7Cvisibility%%3Aoff&"
+            "style=feature%%3Apoi.restaurants%%7Cvisibility%%3Aon&"
+            "zoom=6&key=%s" % (url, self.key),
+            responses.calls[0].request.url,
+        )
+
+    @responses.activate
+    def test_static_map_style_dict(self):
+        url = "https://maps.googleapis.com/maps/api/staticmap"
+        responses.add(responses.GET, url, status=200)
+
+        response = self.client.static_map(
+            size=(400, 400),
+            center=(63.259591, -144.667969),
+            zoom=6,
+            style={"feature": "poi.business", "visibility": "off"},
+        )
+
+        self.assertTrue(isinstance(response, GeneratorType))
+        self.assertEqual(1, len(responses.calls))
+        self.assertURLEqual(
+            "%s?center=63.259591%%2C-144.667969&size=400x400&"
+            "style=feature%%3Apoi.business%%7Cvisibility%%3Aoff&"
+            "zoom=6&key=%s" % (url, self.key),
+            responses.calls[0].request.url,
+        )
+
+    def test_static_map_style_invalid(self):
+        with self.assertRaises(TypeError):
+            self.client.static_map(
+                size=(400, 400),
+                center=(63.259591, -144.667969),
+                zoom=6,
+                style="feature:poi.business|visibility:off",
+            )
+
+        with self.assertRaises(TypeError):
+            self.client.static_map(
+                size=(400, 400),
+                center=(63.259591, -144.667969),
+                zoom=6,
+                style=[{"feature": "poi.business"}, "invalid"],
+            )
