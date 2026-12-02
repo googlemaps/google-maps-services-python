@@ -18,6 +18,8 @@
 
 """Tests for the addressvalidation module."""
 
+import json
+
 import responses
 
 import googlemaps
@@ -46,3 +48,55 @@ class AddressValidationTest(TestCase):
             "https://addressvalidation.googleapis.com/v1:validateAddress?" "key=%s" % self.key,
             responses.calls[0].request.url,
         )
+
+    @responses.activate
+    def test_addressvalidation_with_administrative_area_and_postal_code(self):
+        responses.add(
+            responses.POST,
+            "https://addressvalidation.googleapis.com/v1:validateAddress",
+            body='{"result": {}}',
+            status=200,
+            content_type="application/json",
+        )
+
+        self.client.addressvalidation(
+            ["1600 Amphitheatre Pkwy"],
+            regionCode="US",
+            locality="Mountain View",
+            enableUspsCass=True,
+            administrativeArea="CA",
+            postalCode="94043",
+        )
+
+        self.assertEqual(1, len(responses.calls))
+        sent_body = json.loads(responses.calls[0].request.body)
+        self.assertEqual(
+            {
+                "address": {
+                    "addressLines": ["1600 Amphitheatre Pkwy"],
+                    "regionCode": "US",
+                    "locality": "Mountain View",
+                    "administrativeArea": "CA",
+                    "postalCode": "94043",
+                },
+                "enableUspsCass": True,
+            },
+            sent_body,
+        )
+
+    @responses.activate
+    def test_addressvalidation_omits_unset_optional_fields(self):
+        responses.add(
+            responses.POST,
+            "https://addressvalidation.googleapis.com/v1:validateAddress",
+            body='{"result": {}}',
+            status=200,
+            content_type="application/json",
+        )
+
+        self.client.addressvalidation(["1600 Amphitheatre Pkwy"], regionCode="US")
+
+        self.assertEqual(1, len(responses.calls))
+        sent_body = json.loads(responses.calls[0].request.body)
+        self.assertNotIn("administrativeArea", sent_body["address"])
+        self.assertNotIn("postalCode", sent_body["address"])
