@@ -31,6 +31,9 @@ def snap_to_roads(client, path, interpolate=False):
     set of data with the points snapped to the most likely roads the vehicle
     was traveling along.
 
+    Calls the Roads API Snap to Roads (``snapToRoads``). See
+    https://developers.google.com/maps/documentation/roads/snap for more info.
+
     :param path: The path to be snapped.
     :type path: a single location, or a list of locations, where a
         location is a string, dict, list, or tuple
@@ -62,6 +65,10 @@ def nearest_roads(client, points):
     segment for each point. The points passed do not need to be part of a
     continuous path.
 
+    Calls the Roads API Nearest Roads (``nearestRoads``). See
+    https://developers.google.com/maps/documentation/roads/nearest for more
+    info.
+
     :param points: The points for which the nearest road segments are to be
         located.
     :type points: a single location, or a list of locations, where a
@@ -79,6 +86,10 @@ def nearest_roads(client, points):
 
 def speed_limits(client, place_ids):
     """Returns the posted speed limit (in km/h) for given road segments.
+
+    Calls the Roads API Speed Limits (``speedLimits``). See
+    https://developers.google.com/maps/documentation/roads/speed-limits for
+    more info.
 
     :param place_ids: The Place ID of the road segment. Place IDs are returned
         by the snap_to_roads function. You can pass up to 100 Place IDs.
@@ -100,6 +111,10 @@ def snapped_speed_limits(client, path):
 
     The provided points will first be snapped to the most likely roads the
     vehicle was traveling along.
+
+    Calls the Roads API Speed Limits (``speedLimits``). See
+    https://developers.google.com/maps/documentation/roads/speed-limits for
+    more info.
 
     :param path: The path of points to be snapped.
     :type path: a single location, or a list of locations, where a

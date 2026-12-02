@@ -26,6 +26,9 @@ def timezone(client, location, timestamp=None, language=None):
     """Get time zone for a location on the earth, as well as that location's
     time offset from UTC.
 
+    Calls the Time Zone API. See
+    https://developers.google.com/maps/documentation/timezone for more info.
+
     :param location: The latitude/longitude value representing the location to
         look up.
     :type location: string, dict, list, or tuple

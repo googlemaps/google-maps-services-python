@@ -24,7 +24,11 @@ def distance_matrix(client, origins, destinations,
                     mode=None, language=None, avoid=None, units=None,
                     departure_time=None, arrival_time=None, transit_mode=None,
                     transit_routing_preference=None, traffic_model=None, region=None):
-    """ Gets travel distance and time for a matrix of origins and destinations.
+    """Gets travel distance and time for a matrix of origins and destinations.
+
+    Calls the Distance Matrix API. See
+    https://developers.google.com/maps/documentation/distance-matrix for more
+    info.
 
     :param origins: One or more addresses, Place IDs, and/or latitude/longitude
         values, from which to calculate distance and time. Each Place ID string

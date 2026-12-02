@@ -24,7 +24,10 @@ def elevation(client, locations):
     """
     Provides elevation data for locations provided on the surface of the
     earth, including depth locations on the ocean floor (which return negative
-    values)
+    values).
+
+    Calls the Elevation API. See
+    https://developers.google.com/maps/documentation/elevation for more info.
 
     :param locations: List of latitude/longitude values from which you wish
         to calculate elevation data.
@@ -40,6 +43,9 @@ def elevation(client, locations):
 def elevation_along_path(client, path, samples):
     """
     Provides elevation data sampled along a path on the surface of the earth.
+
+    Calls the Elevation API. See
+    https://developers.google.com/maps/documentation/elevation for more info.
 
     :param path: An encoded polyline string, or a list of latitude/longitude
         values from which you wish to calculate elevation data.
