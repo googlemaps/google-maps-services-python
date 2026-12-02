@@ -27,6 +27,9 @@ def geocode(client, address=None, place_id=None, components=None, bounds=None, r
     coordinates (like latitude 37.423021 and longitude -122.083739), which you
     can use to place markers or position the map.
 
+    Calls the Geocoding API. See
+    https://developers.google.com/maps/documentation/geocoding for more info.
+
     :param address: The address to geocode.
     :type address: string
 
@@ -82,6 +85,10 @@ def reverse_geocode(client, latlng, result_type=None, location_type=None,
     """
     Reverse geocoding is the process of converting geographic coordinates into a
     human-readable address.
+
+    Calls the Geocoding API (Reverse Geocoding). See
+    https://developers.google.com/maps/documentation/geocoding/requests-reverse-geocoding
+    for more info.
 
     :param latlng: The latitude/longitude value or place_id for which you wish
         to obtain the closest, human-readable address.

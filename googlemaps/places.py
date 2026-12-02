@@ -132,6 +132,10 @@ def find_place(
     The text input can be any kind of Places data, for example,
     a name, address, or phone number.
 
+    Calls the Places API Find Place (``findplacefromtext``). See
+    https://developers.google.com/maps/documentation/places/web-service/search-find-place
+    for more info.
+
     :param input: The text input specifying which place to search for (for
                   example, a name, address, or phone number).
     :type input: string
@@ -211,6 +215,10 @@ def places(
     """
     Places search.
 
+    Calls the Places API Text Search (``textsearch``). See
+    https://developers.google.com/maps/documentation/places/web-service/search-text
+    for more info.
+
     :param query: The text string on which to search, for example: "restaurant".
     :type query: string
 
@@ -288,6 +296,10 @@ def places_nearby(
 ):
     """
     Performs nearby search for places.
+
+    Calls the Places API Nearby Search (``nearbysearch``). See
+    https://developers.google.com/maps/documentation/places/web-service/search-nearby
+    for more info.
 
     :param location: The latitude/longitude value for which you wish to obtain the
                      closest, human-readable address.
@@ -437,6 +449,10 @@ def place(
     """
     Comprehensive details for an individual place.
 
+    Calls the Places API Place Details (``details``). See
+    https://developers.google.com/maps/documentation/places/web-service/details
+    for more info.
+
     :param place_id: A textual identifier that uniquely identifies a place,
         returned from a Places search.
     :type place_id: string
@@ -500,6 +516,10 @@ def places_photo(client, photo_reference, max_width=None, max_height=None):
     """
     Downloads a photo from the Places API.
 
+    Calls the Places API Place Photos (``photo``). See
+    https://developers.google.com/maps/documentation/places/web-service/photos
+    for more info.
+
     :param photo_reference: A string identifier that uniquely identifies a
         photo, as provided by either a Places search or Places detail request.
     :type photo_reference: string
@@ -560,6 +580,10 @@ def places_autocomplete(
     """
     Returns Place predictions given a textual search string and optional
     geographic bounds.
+
+    Calls the Places API Place Autocomplete (``autocomplete``). See
+    https://developers.google.com/maps/documentation/places/web-service/autocomplete
+    for more info.
 
     :param input_text: The text string on which to search.
     :type input_text: string
@@ -629,6 +653,10 @@ def places_autocomplete_query(
     """
     Returns Place predictions given a textual search query, such as
     "pizza near New York", and optional geographic bounds.
+
+    Calls the Places API Query Autocomplete (``queryautocomplete``). See
+    https://developers.google.com/maps/documentation/places/web-service/query
+    for more info.
 
     :param input_text: The text query on which to search.
     :type input_text: string

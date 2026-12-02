@@ -27,6 +27,9 @@ def directions(client, origin, destination,
                transit_routing_preference=None, traffic_model=None):
     """Get directions between an origin point and a destination point.
 
+    Calls the Directions API. See
+    https://developers.google.com/maps/documentation/directions for more info.
+
     :param origin: The address or latitude/longitude value from which you wish
         to calculate directions.
     :type origin: string, dict, list, or tuple
