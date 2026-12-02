@@ -44,7 +44,15 @@ def _addressvalidation_extract(response):
     #     raise exceptions.ApiError(response.status_code, error)
 
 
-def addressvalidation(client, addressLines, regionCode=None , locality=None, enableUspsCass=None):
+def addressvalidation(
+    client,
+    addressLines,
+    regionCode=None,
+    locality=None,
+    enableUspsCass=None,
+    administrativeArea=None,
+    postalCode=None,
+):
     """
     The Google Maps Address Validation API returns a verification of an address
     See https://developers.google.com/maps/documentation/address-validation/overview
@@ -57,6 +65,11 @@ def addressvalidation(client, addressLines, regionCode=None , locality=None, ena
     :type locality: string
     :param enableUspsCass For the "US" and "PR" regions only, you can optionally enable the Coding Accuracy Support System (CASS) from the United States Postal Service (USPS)
     :type locality: boolean
+    :param administrativeArea: (optional) Highest administrative subdivision
+        which is used for postal addresses of a country or region
+    :type administrativeArea: string
+    :param postalCode: (optional) Postal code of the address
+    :type postalCode: string
     """
 
     params = {
@@ -70,6 +83,12 @@ def addressvalidation(client, addressLines, regionCode=None , locality=None, ena
 
     if locality is not None:
         params["address"]["locality"] = locality
+
+    if administrativeArea is not None:
+        params["address"]["administrativeArea"] = administrativeArea
+
+    if postalCode is not None:
+        params["address"]["postalCode"] = postalCode
 
     if enableUspsCass is not False or enableUspsCass is not None:
         params["enableUspsCass"] = enableUspsCass
