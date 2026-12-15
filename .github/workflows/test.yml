@@ -72,7 +72,6 @@ jobs:
             python -m nox --session cover
           '
   test:
-    name: Wait for matrix to finish
     needs: [matrix]
     if: always()
     runs-on: ubuntu-latest
